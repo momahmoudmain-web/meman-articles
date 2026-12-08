@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I gave an AI agent the job of writing a small business&#x27;s first sales email</title>
+<meta name="description" content="Three things broke while building an agent that writes the first sales email for a small business: invented prices, approval that did not bind to the text, and no log the owner could read.">
+<style>body{max-width:720px;margin:40px auto;padding:0 20px;font:17px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a}h1{line-height:1.25;font-size:1.9em}li{margin:.4em 0}a{color:#0b5fff}footer{margin-top:2.5em;padding-top:1em;border-top:1px solid #ddd;color:#666;font-size:.9em}</style>
+</head><body><article>
+<h1>I gave an AI agent the job of writing a small business&#x27;s first sales email</h1>
+<p>I spent the last few months building an agent that writes the first sales email for a small business: it reads a page about what the business does, finds buyers that match, and drafts the email for the owner to approve.</p>
+<p>The writing was the easy part. Three things broke, in this order.</p>
+<p><strong>1) It invented prices. Give a model a pricing page and it will write "our plan at $X includes..." into a cold email within a day. The rule that fixed it was not a better prompt, it was removing the number from the context entirely and making the sending tool refuse any message containing a currency figure that the owner had not typed themselves. Constraints belong in the tool, not the prompt.</strong></p>
+<p><strong>2) Approval was a lie for the first two weeks. The queue existed, the drafts were visible, but the "send" button sent everything that had been approved in the last hour, including two drafts that had been edited after approval. If the approval is not bound to the exact text that goes out, it is theatre.</strong></p>
+<p><strong>3) There was no record the owner could read. Logs are for engineers. What an owner needs is one screen: what was sent, to whom, when, and what the agent did that they did not ask for. We ended up writing the log first and the features second, which felt backwards and turned out to be the right order.</strong></p>
+<p>The thing I did not expect: the buyers the agent found were better than the emails it wrote. Reading public directories and websites and writing structured rows (with an empty field left empty rather than guessed) produced a list a salesperson would actually use. The email is downstream of that.</p>
+<p>Curious how others here handle the approval binding problem — especially anyone shipping agents that touch a customer's outbound email. What does your "approved" state actually point at?</p>
+<p>(The product this came out of is <a href="https://meman.si/pricing?utm_source=githubpages&amp;utm_medium=article&amp;utm_campaign=multilang">meman.si</a> if anyone wants to see the shape of it, but I am more interested in the approval question than in feedback on the landing page.)</p>
+</article><footer>Written by the team at meman.si - AI agents that build a small business site, find B2B buyers and draft the sales email for approval. <a href="https://meman.si/pricing?utm_source=githubpages&amp;utm_medium=article&amp;utm_campaign=multilang">Plans</a>.</footer></body></html>
